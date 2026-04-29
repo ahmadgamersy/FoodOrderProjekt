@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="قائمة الوجبات - مطعم إمبريو">
+    <title>الوجبات - مطعم إمبريو</title>
+    <link rel="stylesheet" href="Style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="myFunctions.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="AboutUs.html">من نحن</a>
+        <a href="Meals.html" class="active">الوجبات</a>
+        <div class="logo-wrap">
+            <img src="images/logo.png" alt="شعار المطعم">
+        </div>
+    </nav>
+</header>
+
+<!-- شريط المجموع المتحرك -->
+<div id="stickyTotal"></div>
+
+<main>
+
+<h1>قائمة الوجبات</h1>
+
+<!-- بحث -->
+<div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث عن وجبة...">
+</div>
+
+<!-- فلاتر التصنيف -->
+<div class="filter-tabs">
+    <button class="filter-tab active" data-cat="all">الكل</button>
+    <button class="filter-tab" data-cat="شرقي">شرقي</button>
+    <button class="filter-tab" data-cat="أمريكي">أمريكي</button>
+    <button class="filter-tab" data-cat="غربي">غربي</button>
+    <button class="filter-tab" data-cat="إيطالي">إيطالي</button>
+    <button class="filter-tab" data-cat="عربي">عربي</button>
+</div>
+
+<p id="noResults">لا توجد نتائج مطابقة 😕</p>
+
+<table class="meals-table" id="mealsTable">
+    <thead>
+    <tr>
+        <th>الرمز</th>
+        <th>الوجبة</th>
+        <th>السعر</th>
+        <th>الكمية</th>
+        <th>إظهار التفاصيل</th>
+        <th>اختيار</th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <!-- 1 -->
+    <tr data-cat="شرقي" data-name="وجبتين شاورما عربي">
+        <td>SF_001</td>
+        <td>وجبتين شاورما عربي</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m1" data-action="minus">−</button>
+                <span id="qty-m1">1</span>
+                <button type="button" class="qty-btn" data-id="m1" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d1"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m1" value="40000" data-name="وجبتين شاورما عربي"></td>
+    </tr>
+    <tr id="d1" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/1.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الشرقي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> سندويشات عربية<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>شاورما عربي دجاج أو لحم</li><li>خبز عربي</li><li>بطاطا</li><li>مخلل</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>دبس رمان</li><li>مايونيز</li><li>صوص حار</li></ul>
+        </td>
+    </tr>
+
+    <!-- 2 -->
+    <tr data-cat="أمريكي" data-name="وجبة كريسبي">
+        <td>SF-002</td>
+        <td>وجبة كريسبي</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m2" data-action="minus">−</button>
+                <span id="qty-m2">1</span>
+                <button type="button" class="qty-btn" data-id="m2" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d2"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m2" value="40000" data-name="وجبة كريسبي"></td>
+    </tr>
+    <tr id="d2" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/2.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الأمريكي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> دجاج مقلي<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>قطع دجاج كريسبي</li><li>بطاطا</li><li>خبز + سرفيس</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>مايونيز</li><li>دبس رمان</li><li>صوص حار</li></ul>
+        </td>
+    </tr>
+
+    <!-- 3 -->
+    <tr data-cat="غربي" data-name="وجبة اسكالوب">
+        <td>SF-003</td>
+        <td>وجبة اسكالوب</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m3" data-action="minus">−</button>
+                <span id="qty-m3">1</span>
+                <button type="button" class="qty-btn" data-id="m3" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d3"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m3" value="40000" data-name="وجبة اسكالوب"></td>
+    </tr>
+    <tr id="d3" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/3.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الغربي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> دجاج مقلي<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>صدر دجاج اسكالوب</li><li>بطاطا</li><li>خبز أو سرفيس</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>كاتشب</li><li>مايونيز</li><li>باربكيو</li></ul>
+        </td>
+    </tr>
+
+    <!-- 4 -->
+    <tr data-cat="أمريكي" data-name="تنتين برغر مع بطاطا وسرفيس">
+        <td>SF-004</td>
+        <td>تنتين برغر مع بطاطا وسرفيس</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m4" data-action="minus">−</button>
+                <span id="qty-m4">1</span>
+                <button type="button" class="qty-btn" data-id="m4" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d4"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m4" value="40000" data-name="تنتين برغر مع بطاطا وسرفيس"></td>
+    </tr>
+    <tr id="d4" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/4.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الأمريكي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> وجبات سريعة<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>2 برغر لحم أو دجاج</li><li>بطاطا</li><li>خس – بندورة – جبنة</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>مايونيز</li><li>كاتشب</li><li>صوص خاص</li></ul>
+        </td>
+    </tr>
+
+    <!-- 5 -->
+    <tr data-cat="إيطالي" data-name="بيتزا وسط">
+        <td>SF-005</td>
+        <td>بيتزا وسط</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m5" data-action="minus">−</button>
+                <span id="qty-m5">1</span>
+                <button type="button" class="qty-btn" data-id="m5" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d5"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m5" value="40000" data-name="بيتزا وسط"></td>
+    </tr>
+    <tr id="d5" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/5.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الإيطالي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> بيتزا<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>عجينة بيتزا</li><li>صلصة طماطم</li><li>جبنة موزاريلا</li><li>زيت زيتون</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>صلصة طماطم</li><li>أوريغانو</li></ul>
+        </td>
+    </tr>
+
+    <!-- 6 -->
+    <tr data-cat="عربي" data-name="وجبة كباب">
+        <td>SF-006</td>
+        <td>وجبة كباب</td>
+        <td>40,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m6" data-action="minus">−</button>
+                <span id="qty-m6">1</span>
+                <button type="button" class="qty-btn" data-id="m6" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d6"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m6" value="40000" data-name="وجبة كباب"></td>
+    </tr>
+    <tr id="d6" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/6.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> العربي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> مشاوي<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>كباب لحم مشوي</li><li>بصل مشوي</li><li>بندورة مشوية</li><li>خبز عربي</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>طحينة</li><li>ليمون</li></ul>
+        </td>
+    </tr>
+
+    <!-- 7 -->
+    <tr data-cat="شرقي" data-name="وجبة فروج مشوي">
+        <td>SF-007</td>
+        <td>وجبة فروج مشوي</td>
+        <td>75,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m7" data-action="minus">−</button>
+                <span id="qty-m7">1</span>
+                <button type="button" class="qty-btn" data-id="m7" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d7"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m7" value="75000" data-name="وجبة فروج مشوي"></td>
+    </tr>
+    <tr id="d7" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/7.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الشرقي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> مشاوي<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>نصف فروج مشوي</li><li>بطاطا</li><li>خبز عربي</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>ثوم</li><li>ليمون</li><li>كاتشب</li></ul>
+        </td>
+    </tr>
+
+    <!-- 8 -->
+    <tr data-cat="أمريكي" data-name="وجبة فروج بروستد">
+        <td>SF-008</td>
+        <td>وجبة فروج بروستد</td>
+        <td>75,000 ل.س</td>
+        <td>
+            <div class="qty-control">
+                <button type="button" class="qty-btn" data-id="m8" data-action="minus">−</button>
+                <span id="qty-m8">1</span>
+                <button type="button" class="qty-btn" data-id="m8" data-action="plus">+</button>
+            </div>
+        </td>
+        <td><input type="checkbox" class="show-details" data-target="d8"></td>
+        <td><input type="checkbox" class="select-meal" data-id="m8" value="75000" data-name="وجبة فروج بروستد"></td>
+    </tr>
+    <tr id="d8" class="details-row" style="display:none;">
+        <td colspan="6">
+            <img src="images/8.jpg" width="220" style="border-radius:10px; margin-bottom:15px;">
+            <br><strong>المطبخ:</strong> الأمريكي &nbsp;|&nbsp; <strong>تصنيف الطعام:</strong> بروستد<br><br>
+            <strong>المكونات:</strong>
+            <ul><li>قطع فروج بروستد</li><li>بطاطا</li><li>خبز أو سرفيس</li></ul>
+            <strong>الصلصة:</strong>
+            <ul><li>دبس رمان</li><li>مايونيز</li><li>صوص حار</li></ul>
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+
+<button id="continueBtn">متابعة وتأكيد الطلب ←</button>
+
+<div id="orderFormContainer"></div>
+
+</main>
+
+<script>
+// ===== الكميات =====
+const quantities = {};
+
+$(document).on("click", ".qty-btn", function () {
+    let id     = $(this).data("id");
+    let action = $(this).data("action");
+    if (!quantities[id]) quantities[id] = 1;
+    if (action === "plus")  quantities[id]++;
+    if (action === "minus" && quantities[id] > 1) quantities[id]--;
+    $("#qty-" + id).text(quantities[id]);
+    updateStickyTotal();
+});
+
+// ===== شريط المجموع =====
+function updateStickyTotal() {
+    let total = 0;
+    let count = 0;
+    $(".select-meal:checked").each(function () {
+        let id  = $(this).data("id");
+        let qty = quantities[id] || 1;
+        total  += parseInt($(this).val()) * qty;
+        count++;
+    });
+    if (count > 0) {
+        $("#stickyTotal").text(`🛒 ${count} وجبة — المجموع: ${total.toLocaleString()} ل.س`).show();
+    } else {
+        $("#stickyTotal").hide();
+    }
+}
+
+$(".select-meal").on("change", updateStickyTotal);
+
+// ===== بحث =====
+$("#searchInput").on("input", function () {
+    let q = $(this).val().trim();
+    filterTable(q, $(".filter-tab.active").data("cat"));
+});
+
+// ===== فلترة =====
+$(".filter-tab").on("click", function () {
+    $(".filter-tab").removeClass("active");
+    $(this).addClass("active");
+    let q = $("#searchInput").val().trim();
+    filterTable(q, $(this).data("cat"));
+});
+
+function filterTable(query, cat) {
+    let visibleCount = 0;
+    $("#mealsTable tbody tr:not(.details-row)").each(function () {
+        let name    = $(this).data("name") || "";
+        let rowCat  = $(this).data("cat")  || "";
+        let matchQ  = query === "" || name.includes(query);
+        let matchC  = cat === "all" || rowCat === cat;
+        let detailId = $(this).find(".show-details").data("target");
+
+        if (matchQ && matchC) {
+            $(this).show();
+            visibleCount++;
+        } else {
+            $(this).hide();
+            if (detailId) { $("#" + detailId).hide(); $(this).find(".show-details").prop("checked", false); }
+        }
+    });
+    $("#noResults").toggle(visibleCount === 0);
+}
+</script>
+
+</body>
+</html>
